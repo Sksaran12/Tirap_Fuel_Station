@@ -9,9 +9,11 @@
     "db:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-postgres.ps1",
     "db:push": "prisma db push",
     "db:seed": "node src/seed.js",
+    "db:backup": "node scripts/backup.mjs",
     "db:studio": "prisma studio",
     "check:tc01": "node scripts/check-tc01.mjs",
     "check:db": "node scripts/check-db.mjs",
+    "check:owner": "node scripts/check-owner.mjs",
     "check:r2": "node scripts/check-r2.mjs",
     "uploads:cleanup": "node scripts/cleanup-uploads.mjs",
     "test": "node --test test/*.test.js"

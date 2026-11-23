@@ -12,5 +12,8 @@ backend/.env
 backend/prisma/*.db
 backend/prisma/*.db-journal
 
+# Database dumps contain every sale and password hash — never commit them
+backups/
+
 # R2 CORS helper secrets
 infra/r2/.env

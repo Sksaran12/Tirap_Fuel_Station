@@ -457,8 +457,44 @@ SPA route (`/dashboard`, `/daily-entry`, …), so the browser stays same-origin:
 | `Invalid prisma.document invocation` after deploy | `prisma generate` was skipped in the build command |
 
 Supabase free tier: project pauses after ~7 days without activity and has a
-500 MB database limit. Enable **Scheduled backups** (Pro) or run a weekly
-`pg_dump` to R2 before handing the app to the client.
+500 MB database limit. The free plan has **no scheduled backups** — run
+`cd backend && npm run db:backup` weekly. See [`BACKUP.md`](BACKUP.md).
+
+### 8. Handover: running it day to day
+
+Nobody opens Render or Supabase to "start" the app. The client opens the Vercel
+link; Vercel serves the React app, proxies `/api/*` to Render, and Render talks
+to Supabase. The developer does not need to do anything daily either.
+
+| Behaviour | What the client sees | Why |
+| --- | --- | --- |
+| Render free plan sleeps after 15 min idle | 30–60 s spinner on the first visit of the morning, then normal | Free web services spin down; the database is untouched |
+| Supabase free plan pauses after ~7 days idle | `/api/health` returns `503` | Daily use prevents it; after a long holiday restore it in the dashboard |
+| Session idle for 30 min | Login screen again | Rolling 30-minute cookie |
+| Cloudflare R2 | Uploads and downloads always available | R2 never sleeps |
+
+**Keep-alive on the free plan.** A free [UptimeRobot](https://uptimerobot.com)
+monitor on `https://tirap-fuel-station.onrender.com/api/health` every 10 minutes
+keeps both services warm: it wakes Render before the shop opens, and its
+`SELECT 1` counts as Supabase activity. Use `/api/health` (deep, hits the
+database) — **not** `/health` (process-only, no DB query). One always-on service
+still fits inside Render's 750 free instance hours per month.
+
+**Recommended for a business:** Render Starter (~$7/month). It removes the
+morning cold start and allows the upload-cleanup cron job.
+
+**Before handing over:**
+
+1. `cd backend && npm run check:db` — URL shape, live connection, 20 tables.
+2. `cd backend && npm run check:owner` — compares `OWNER_PASSWORD` with the stored bcrypt hash; prints match/no-match, never the password.
+3. `cd backend && npm run db:backup` — first backup, stored in `backups/` (gitignored).
+4. Apply the R2 CORS policy above, then `npm run check:r2`.
+5. Give the client [`docs/CLIENT-GUIDE.html`](docs/CLIENT-GUIDE.html) — open it and press Ctrl+P → *Save as PDF* for a one-page A4 handout.
+
+**The one habit that matters:** the client must press **Close day** every
+evening. Tomorrow's opening cash (`previousBalance`) is copied from the latest
+**closed** day, so a day left open makes the next day start from an older
+balance.
 
 ### Prisma only — no `supabase-js` in this app
 

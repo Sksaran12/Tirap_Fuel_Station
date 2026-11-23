@@ -486,7 +486,12 @@ async function monthReport(month) {
 
   const days = []
   for (const report of reports) {
-    const { computed } = await computedFor(report)
+    // A closed day is immutable: the snapshot written at close time is the
+    // official figure. Recomputing it from live rows makes old reports drift
+    // whenever a rate row is missing (e.g. after a data reset) and shows ₹0.
+    // Older rows without a snapshot still fall back to a live recompute.
+    const stored = report.status === 'closed' && report.totals?.products ? report.totals : null
+    const computed = stored ?? (await computedFor(report)).computed
     days.push({
       date: report.date,
       status: report.status,

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tirap Fuel Station Manager — Daily Guide</title>
+    <style>
+      /* A4, one page. Print with Ctrl+P → Save as PDF. */
+      @page {
+        size: A4;
+        margin: 12mm 13mm;
+      }
+
+      :root {
+        --ink: #101620;
+        --muted: #4e525a;
+        --line: #d8dbe0;
+        --soft: #f4f6f8;
+        --green: #147a3a;
+        --red: #b42318;
+        --yellow: #f5b301;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink);
+        font-size: 10pt;
+        line-height: 1.38;
+        background: #e9ecef;
+        padding: 18px;
+      }
+
+      .sheet {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        background: #fff;
+        padding: 12mm 13mm;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+      }
+
+      h1 {
+        font-size: 17pt;
+        margin: 0 0 2px;
+        letter-spacing: -0.2px;
+      }
+
+      h2 {
+        font-size: 10.5pt;
+        margin: 0 0 6px;
+        padding-bottom: 4px;
+        border-bottom: 1.5px solid var(--ink);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      p {
+        margin: 0 0 6px;
+      }
+
+      .sub {
+        color: var(--muted);
+        font-size: 9pt;
+        margin: 0;
+      }
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--ink);
+        margin-bottom: 10px;
+      }
+
+      .badge {
+        border: 1.5px solid var(--ink);
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 8.6pt;
+        line-height: 1.45;
+        white-space: nowrap;
+      }
+
+      .badge strong {
+        display: block;
+        font-size: 7.4pt;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10mm;
+      }
+
+      ol {
+        margin: 0;
+        padding-left: 16px;
+      }
+
+      ol li {
+        margin-bottom: 3.5px;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 15px;
+      }
+
+      ul li {
+        margin-bottom: 3px;
+      }
+
+      .callout {
+        background: var(--soft);
+        border-left: 3px solid var(--yellow);
+        padding: 7px 9px;
+        margin: 7px 0 0;
+        font-size: 9.2pt;
+      }
+
+      .callout strong {
+        color: var(--ink);
+      }
+
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10mm;
+        margin-top: 10px;
+      }
+
+      .rule {
+        margin-top: 10px;
+        border: 1.5px solid var(--ink);
+        border-radius: 7px;
+        padding: 8px 10px;
+      }
+
+      .rule h2 {
+        border-bottom: none;
+        margin-bottom: 4px;
+        padding-bottom: 0;
+      }
+
+      .rule ul {
+        columns: 2;
+        column-gap: 8mm;
+      }
+
+      .legend {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 4px;
+        font-size: 9pt;
+      }
+
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        margin-right: 4px;
+        vertical-align: baseline;
+      }
+
+      .dot.g {
+        background: var(--green);
+      }
+
+      .dot.r {
+        background: var(--red);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9pt;
+      }
+
+      td {
+        padding: 3px 0;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line);
+      }
+
+      td:first-child {
+        width: 34%;
+        font-weight: 600;
+        padding-right: 8px;
+      }
+
+      footer {
+        margin-top: 10px;
+        padding-top: 7px;
+        border-top: 1px solid var(--line);
+        font-size: 8.4pt;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .toolbar {
+        max-width: 210mm;
+        margin: 0 auto 10px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .toolbar button {
+        font: inherit;
+        font-size: 9.5pt;
+        padding: 7px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .toolbar span {
+        align-self: center;
+        font-size: 9pt;
+        color: #4e525a;
+      }
+
+      @media print {
+        body {
+          background: #fff;
+          padding: 0;
+        }
+
+        .sheet {
+          width: auto;
+          min-height: 0;
+          margin: 0;
+          padding: 0;
+          box-shadow: none;
+        }
+
+        .toolbar {
+          display: none;
+        }
+
+        h2,
+        .rule,
+        .callout {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <span>One page · A4</span>
+      <button onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <main class="sheet">
+      <header class="top">
+        <div>
+          <h1>Tirap Fuel Station — Daily Guide</h1>
+          <p class="sub">
+            Open the app in any browser. Nothing needs to be installed, and nobody
+            needs to "start the server" each day.
+          </p>
+        </div>
+        <div class="badge">
+          <strong>Open this</strong>
+          tirap-fuel-station.vercel.app
+          <br />
+          <strong style="margin-top: 4px">Login</strong>
+          owner · password given separately
+        </div>
+      </header>
+
+      <div class="cols">
+        <section>
+          <h2>Every morning</h2>
+          <ol>
+            <li>Open the link above and log in as <strong>owner</strong>.</li>
+            <li>Go to <strong>Daily Entry</strong> and check the date is today.</li>
+            <li>Type today's <strong>MS rate</strong> and <strong>HSD rate</strong>.</li>
+            <li>
+              Fill each nozzle row: <strong>OP meter</strong> and
+              <strong>CL meter</strong>. Sale and amount calculate themselves.
+            </li>
+            <li>
+              Enter <strong>R/F litres</strong> for MS and HSD if there was any
+              return to the tank.
+            </li>
+            <li>
+              In <strong>Stock</strong>, enter today's <strong>receipts</strong>
+              (litres received from the tanker).
+            </li>
+            <li>
+              Add <strong>M-Oil</strong> sales: brand name, quantity, price.
+            </li>
+            <li>
+              Add today's <strong>expenses</strong>: name and price.
+            </li>
+            <li>
+              Add <strong>credit</strong> rows: party name, credit given or
+              payment received, amount.
+            </li>
+            <li>Enter <strong>Online</strong>, <strong>POS</strong>, <strong>bank deposit</strong> and <strong>cash counted</strong>.</li>
+            <li>Press <strong>Save</strong>.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Every evening — before closing the shop</h2>
+          <ol>
+            <li>Check <strong>Cash in hand</strong> against the money in the drawer.</li>
+            <li>
+              If they differ, fix the meter, rate or cash figure now — a closed
+              day must be reopened to change it.
+            </li>
+            <li>Press <strong>Save</strong>, then <strong>Close day</strong>.</li>
+          </ol>
+
+          <div class="callout">
+            <strong>Close the day every evening.</strong> Tomorrow's opening cash
+            ("P. balanced") is copied from the last <em>closed</em> day. A day left
+            open means the next day starts from an older balance.
+          </div>
+
+          <h2 style="margin-top: 12px">Credit colours</h2>
+          <p class="legend">
+            <span><span class="dot g"></span>Green = received / paid</span>
+            <span><span class="dot r"></span>Red = pending credit</span>
+          </p>
+          <p class="sub" style="margin-top: 4px">
+            Pending balance = credit given − payments received.
+          </p>
+        </section>
+      </div>
+
+      <div class="grid2">
+        <section>
+          <h2>Weekly &amp; monthly</h2>
+          <ul>
+            <li>
+              <strong>Weekly:</strong> open <strong>Reports</strong>, pick the month,
+              press <strong>Print</strong> or <strong>Download CSV</strong>, and file it.
+            </li>
+            <li>
+              <strong>Monthly:</strong> print the full month sheet for the dealer's
+              papers and keep it with the bill books.
+            </li>
+            <li>
+              <strong>Backups</strong> are the owner's job: keep a copy of the
+              monthly CSV somewhere off the shop computer.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>If something looks wrong</h2>
+          <table>
+            <tr>
+              <td>First visit is slow</td>
+              <td>
+                Up to 1 minute while the server wakes. Wait — do not refresh
+                again and again.
+              </td>
+            </tr>
+            <tr>
+              <td>Asks to log in again</td>
+              <td>Normal after 30 minutes of no activity.</td>
+            </tr>
+            <tr>
+              <td>Page will not load</td>
+              <td>Refresh once. Still down after 3 minutes? Call support.</td>
+            </tr>
+            <tr>
+              <td>After a long holiday</td>
+              <td>
+                The database may be asleep. Call support to wake it — do not
+                re-enter old days.
+              </td>
+            </tr>
+          </table>
+        </section>
+      </div>
+
+      <div class="rule">
+        <h2>Golden rules</h2>
+        <ul>
+          <li>Save after every section you fill — nothing is stored until you press Save.</li>
+          <li>Close the day before you shut the shop.</li>
+          <li>Never edit an old closed day without writing down why.</li>
+          <li>Do not share the owner password; log out on a shared computer.</li>
+          <li>Print the month sheet before the month ends.</li>
+          <li>If a figure looks wrong, fix it the same day — not next week.</li>
+        </ul>
+      </div>
+
+      <footer>
+        <span>Tirap Fuel Station Manager · Daily Guide</span>
+        <span>Support: ______________________</span>
+      </footer>
+    </main>
+  </body>
+</html>
